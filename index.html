@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Своя игра: Новый год</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&family=Russo+One&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true"></div>
+  <section id="startScreen" class="start-screen">
+    <div class="start-card">
+      <p class="start-eyebrow">Новогодняя викторина</p>
+      <h1>Своя игра</h1>
+      <div class="team-setup">
+        <div class="team-setup-card boys-setup">
+          <span>Команда мальчиков</span>
+          <input id="boysName" type="text" maxlength="24" placeholder="Название команды" value="Мальчики">
+          <div class="members boys-members">
+            <div class="member"><span class="member-photo" style="background-image:url('image/Тимофей.jpg')"></span><strong>Тимофей</strong></div>
+            <div class="member"><span class="member-photo" style="background-image:url('image/Егор.jpg')"></span><strong>Егор</strong></div>
+          </div>
+        </div>
+        <div class="versus-mark">VS</div>
+        <div class="team-setup-card girls-setup">
+          <span>Команда девочек</span>
+          <input id="girlsName" type="text" maxlength="24" placeholder="Название команды" value="Девочки">
+          <div class="members girls-members">
+            <div class="member"><span class="member-photo" style="background-image:url('image/Ксюха.jpg')"></span><strong>Ксюха</strong></div>
+            <div class="member"><span class="member-photo" style="background-image:url('image/Лера.jpg')"></span><strong>Лера</strong></div>
+            <div class="member"><span class="member-photo" style="background-image:url('image/Настя.jpg')"></span><strong>Настя</strong></div>
+          </div>
+        </div>
+      </div>
+      <button id="startButton" class="start-button">Начать игру</button>
+    </div>
+  </section>
+
+  <main id="game" class="app" hidden>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Новогодний выпуск</p>
+        <h1>Своя игра</h1>
+      </div>
+      <div class="scoreboards" aria-live="polite">
+        <div class="scoreboard boys">
+          <span class="boys-name">Мальчики</span>
+          <div class="score-members boys-score-members" aria-label="Состав команды мальчиков">
+            <span class="score-member" title="Тимофей"><img src="image/Тимофей.jpg" alt="Тимофей"><small>Тимофей</small></span>
+            <span class="score-member" title="Егор"><img src="image/Егор.jpg" alt="Егор"><small>Егор</small></span>
+          </div>
+          <strong id="boysScore">0</strong>
+        </div>
+        <div class="scoreboard girls">
+          <span class="girls-name">Девочки</span>
+          <div class="score-members girls-score-members" aria-label="Состав команды девочек">
+            <span class="score-member" title="Ксюха"><img src="image/Ксюха.jpg" alt="Ксюха"><small>Ксюха</small></span>
+            <span class="score-member" title="Лера"><img src="image/Лера.jpg" alt="Лера"><small>Лера</small></span>
+            <span class="score-member" title="Настя"><img src="image/Настя.jpg" alt="Настя"><small>Настя</small></span>
+          </div>
+          <strong id="girlsScore">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section id="gameBoard" class="board" aria-label="Игровое поле"></section>
+
+    <section id="questionModal" class="modal" aria-modal="true" role="dialog" hidden>
+      <div class="modal__content">
+        <div class="question-meta">
+          <span id="questionCategory"></span>
+          <strong id="questionPoints"></strong>
+        </div>
+        <h2 id="questionText"></h2>
+        <div class="team-choice" aria-label="Выберите отвечающую команду">
+          <button class="team-button boys-team" data-team="boys">
+            <strong class="boys-name team-name">Мальчики</strong>
+            <span class="question-members boys-question-members">
+              <span class="question-member"><img src="image/Тимофей.jpg" alt="Тимофей"><small>Тимофей</small></span>
+              <span class="question-member"><img src="image/Егор.jpg" alt="Егор"><small>Егор</small></span>
+            </span>
+          </button>
+          <button class="team-button girls-team" data-team="girls">
+            <strong class="girls-name team-name">Девочки</strong>
+            <span class="question-members girls-question-members">
+              <span class="question-member"><img src="image/Ксюха.jpg" alt="Ксюха"><small>Ксюха</small></span>
+              <span class="question-member"><img src="image/Лера.jpg" alt="Лера"><small>Лера</small></span>
+              <span class="question-member"><img src="image/Настя.jpg" alt="Настя"><small>Настя</small></span>
+            </span>
+          </button>
+        </div>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="closeQuestion" class="secondary-button" hidden>Вернуться к полю</button>
+      </div>
+    </section>
+
+    <button id="restartButton" class="restart-button">Начать заново</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
