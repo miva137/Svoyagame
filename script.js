@@ -345,6 +345,8 @@ const categories = [
 let boysScore = 0;
 let girlsScore = 0;
 let currentTeam = null;
+let currentQuestionId = null;
+let lastIncorrectTeam = null;
 let answered = new Set();
 
 const board = document.getElementById("gameBoard");
@@ -355,6 +357,7 @@ const questionText = document.getElementById("questionText");
 const answersContainer = document.getElementById("answers");
 const feedback = document.getElementById("feedback");
 const closeButton = document.getElementById("closeQuestion");
+const skipButton = document.getElementById("skipQuestion");
 const boysScoreElement = document.getElementById("boysScore");
 const girlsScoreElement = document.getElementById("girlsScore");
 
@@ -385,6 +388,7 @@ function openQuestion(categoryIndex, questionIndex) {
   const category = categories[categoryIndex];
   const question = category.questions[questionIndex];
   const id = `${categoryIndex}-${questionIndex}`;
+  currentQuestionId = id;
 
   categoryLabel.textContent = category.name;
   pointsLabel.textContent = `${question.difficulty} · ${question.points} очков`;
@@ -392,6 +396,7 @@ function openQuestion(categoryIndex, questionIndex) {
   feedback.textContent = "";
   closeButton.hidden = true;
   currentTeam = null;
+  lastIncorrectTeam = null;
   answersContainer.innerHTML = "";
 
   document
@@ -485,24 +490,28 @@ function chooseAnswer(answerIndex, question, id, selectedButton) {
     return;
   }
 
-  answered.add(id);
   const isCorrect = answerIndex === question.correct;
   const answerButtons = [...answersContainer.children];
 
-  answerButtons.forEach((button, index) => {
-    button.disabled = true;
-    if (index === question.correct) button.classList.add("correct");
-  });
-
   if (isCorrect) {
+    answered.add(id);
+    answerButtons.forEach((button) => {
+      button.disabled = true;
+    });
+    selectedButton.classList.add("correct");
     if (currentTeam === "boys") boysScore += question.points;
     else girlsScore += question.points;
     feedback.textContent = `Верно! +${question.points} очков`;
   } else {
     selectedButton.classList.add("wrong");
+    lastIncorrectTeam = currentTeam;
     if (currentTeam === "boys") boysScore -= question.points;
     else girlsScore -= question.points;
-    feedback.textContent = `Неверно. −${question.points} очков`;
+    boysScoreElement.textContent = boysScore;
+    girlsScoreElement.textContent = girlsScore;
+    switchTurn();
+    feedback.textContent = `Неверно. −${question.points} очков. Ход переходит к другой команде`;
+    return;
   }
 
   boysScoreElement.textContent = boysScore;
@@ -518,33 +527,44 @@ function chooseTextAnswer(isCorrect, question, id, inputs) {
     return;
   }
 
-  answered.add(id);
-  inputs.forEach((input) => {
-    input.disabled = true;
-  });
-  const submit = inputs[inputs.length - 1]?.nextElementSibling;
-  if (submit) submit.disabled = true;
-
   if (isCorrect) {
+    answered.add(id);
+    inputs.forEach((input) => {
+      input.disabled = true;
+      input.classList.add("correct");
+    });
+    const submit = inputs[inputs.length - 1]?.nextElementSibling;
+    if (submit) submit.disabled = true;
     if (currentTeam === "boys") boysScore += question.points;
     else girlsScore += question.points;
-    inputs.forEach((input) => input.classList.add("correct"));
     feedback.textContent = `Верно! +${question.points} очков`;
   } else {
+    lastIncorrectTeam = currentTeam;
     if (currentTeam === "boys") boysScore -= question.points;
     else girlsScore -= question.points;
-    inputs.forEach((input) => input.classList.add("wrong"));
-    feedback.textContent = question.answersPair
-      ? `Неверно. Правильные ответы: ${question.answersPair.join(" и ")}. −${question.points} очков`
-      : question.answer
-        ? `Неверно. Правильный ответ: ${question.answer}. −${question.points} очков`
-        : `Ответ записан. −${question.points} очков`;
+    inputs.forEach((input) => {
+      input.classList.remove("wrong");
+      input.value = "";
+    });
+    boysScoreElement.textContent = boysScore;
+    girlsScoreElement.textContent = girlsScore;
+    switchTurn();
+    feedback.textContent = `Неверно. −${question.points} очков. Ход переходит к другой команде`;
+    return;
   }
 
   boysScoreElement.textContent = boysScore;
   girlsScoreElement.textContent = girlsScore;
   closeButton.hidden = false;
   renderBoard();
+}
+
+function switchTurn() {
+  currentTeam = currentTeam === "boys" ? "girls" : "boys";
+  document.querySelectorAll(".team-button").forEach((button) => {
+    button.classList.toggle("active", button.dataset.team === currentTeam);
+  });
+  closeButton.hidden = true;
 }
 
 function closeQuestionModal() {
@@ -558,6 +578,18 @@ function closeQuestionModal() {
 }
 
 closeButton.addEventListener("click", closeQuestionModal);
+
+skipButton.addEventListener("click", () => {
+  if (modal.hidden || !currentQuestionId) return;
+
+  answered.add(currentQuestionId);
+  if (lastIncorrectTeam) {
+    boysScoreElement.textContent = boysScore;
+    girlsScoreElement.textContent = girlsScore;
+  }
+  renderBoard();
+  closeQuestionModal();
+});
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeQuestionModal();
