@@ -234,6 +234,11 @@ h1 { margin: 0; color: #ffffff; font-family: "Russo One", Georgia, serif; font-s
 .text-answer-submit { min-height: 52px; padding: 12px 18px; border: 0; border-radius: 6px; background: var(--gold); color: var(--ink); font: 900 15px "Nunito Sans", "Trebuchet MS", sans-serif; cursor: pointer; }
 .answer.correct { border-color: #77c59b; background: #285b49; color: #ffffff; }
 .answer.wrong { border-color: #df7a82; background: #74343d; color: #ffffff; }
+.music-answer-wrap { display: grid; gap: 10px; }
+.question-audio { width: 100%; min-height: 54px; }
+.music-file-label { display: grid; gap: 8px; min-height: 52px; padding: 10px; border: 2px dashed rgba(255,255,255,.38); border-radius: 6px; color: #d8e8f2; font-weight: 800; }
+.music-file-input { width: 100%; color: #ffffff; }
+.image-answer-wrap { display: grid; place-items: center; min-height: 220px; border: 2px dashed rgba(255,255,255,.38); border-radius: 6px; background: #153858; }
 .feedback { min-height: 24px; color: #ffffff; font-weight: 800; }
 .secondary-button, .restart-button {
   border: 0;

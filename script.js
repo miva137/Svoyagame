@@ -307,16 +307,14 @@ const categories = [
       {
         points: 500,
         difficulty: "Сложный",
-        text: "",
-        answers: ["", "", "", ""],
-        correct: 0,
+        text: "Угадайте песню по музыкальному фрагменту",
+        audio: "",
       },
       {
         points: 600,
         difficulty: "Сложный",
-        text: "",
-        answers: ["", "", "", ""],
-        correct: 0,
+        text: "Угадайте песню по музыкальному фрагменту",
+        audio: "",
       },
     ],
   },
@@ -441,7 +439,47 @@ function openQuestion(categoryIndex, questionIndex) {
     .querySelectorAll(".team-button")
     .forEach((button) => button.classList.remove("active"));
 
-  if (
+  if (categoryIndex === 7) {
+    const imageWrap = document.createElement("div");
+    imageWrap.className = "image-answer-wrap";
+
+    const preview = document.createElement("img");
+    preview.className = "question-image";
+    preview.alt = "Изображение для вопроса";
+
+    if (question.image) {
+      preview.src = question.image;
+    } else {
+      preview.classList.add("image-preview-empty");
+    }
+
+    if (!question.image) {
+      preview.remove();
+      const placeholder = document.createElement("div");
+      placeholder.className = "image-placeholder";
+      placeholder.textContent = "Поле для изображения";
+      imageWrap.appendChild(placeholder);
+    } else {
+      imageWrap.appendChild(preview);
+    }
+
+    answersContainer.appendChild(imageWrap);
+  } else if (categoryIndex === 5 && questionIndex >= 4) {
+    const audioWrap = document.createElement("div");
+    audioWrap.className = "music-answer-wrap";
+
+    const audio = document.createElement("audio");
+    audio.className = "question-audio";
+    audio.controls = true;
+    if (question.audio) audio.src = question.audio;
+    audioWrap.appendChild(audio);
+
+    if (question.audio) {
+      audio.src = question.audio;
+    }
+
+    answersContainer.appendChild(audioWrap);
+  } else if (
     (categoryIndex === 1 && questionIndex !== 4) ||
     categoryIndex === 2 ||
     (categoryIndex === 5 && (questionIndex === 2 || questionIndex === 3))
