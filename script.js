@@ -170,7 +170,7 @@ const categories = [
       {
         points: 200,
         difficulty: "Лёгкий",
-        text: "Название вымышленного города, где жили главные герои, похоже на название норвежского города Arendal. Назовите мультфильм.",
+        text: "Название вымышленного города, где жили главные герои этого мультфильма, похоже на название норвежского города Arendal. Назовите мультфильм.",
         answers: [
           "Полярный экспрес",
           "Холодное сердце",
@@ -307,14 +307,18 @@ const categories = [
       {
         points: 500,
         difficulty: "Сложный",
-        text: "Угадайте песню по музыкальному фрагменту",
-        audio: "",
+        text: "Эту песню написал и исполнил один из главных певцов и шоуменов XX века. Этот человек Славился «бархатным» баритоном, виртуозной техникой фразировки и ясной артикуляцией. Так же был под следствием ФБР из-за связи с американской мафией. Назовите песню.",
+        audio: "audio/revers1.mp3",
+        answer: "Let it snow",
+        correct: 0,
       },
       {
         points: 600,
         difficulty: "Сложный",
-        text: "Угадайте песню по музыкальному фрагменту",
-        audio: "",
+        text: "Эта российская певица выступает под псевдонимом, который совпадает с названием известного органического соедения -  C6H12O6, а эта песня - единственная новогодняя в ее репертуаре. Назовите песню.",
+        audio: "audio/revers2.mp3",
+        answer: "А снег идет",
+        correct: 0,
       },
     ],
   },
@@ -474,11 +478,32 @@ function openQuestion(categoryIndex, questionIndex) {
     if (question.audio) audio.src = question.audio;
     audioWrap.appendChild(audio);
 
-    if (question.audio) {
-      audio.src = question.audio;
-    }
+    const form = document.createElement("form");
+    form.className = "text-answer-form";
 
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "text-answer-input";
+    input.placeholder = "Введите название песни";
+    input.autocomplete = "off";
+
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "text-answer-submit";
+    submit.textContent = "Проверить ответ";
+
+    form.append(input, submit);
+    audioWrap.appendChild(form);
     answersContainer.appendChild(audioWrap);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const isCorrect =
+        question.answer &&
+        input.value.trim().toLocaleLowerCase("ru") ===
+          question.answer.trim().toLocaleLowerCase("ru");
+      chooseTextAnswer(isCorrect, question, id, [input]);
+    });
   } else if (
     (categoryIndex === 1 && questionIndex !== 4) ||
     categoryIndex === 2 ||
