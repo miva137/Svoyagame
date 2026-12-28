@@ -277,29 +277,31 @@ const categories = [
       {
         points: 100,
         difficulty: "Лёгкий",
-        text: "",
-        answers: ["", "", "", ""],
+        text: "Именно этой шведской музыкальной группой, основанной двумя семьями, был написан и исполнен неофицальный гимн Нового Года. Назовите эту музыкальную группу.",
+        answers: ["Ace of Base", "Roxette", "ABBA", "Army of Lovers"],
         correct: 0,
       },
       {
         points: 200,
         difficulty: "Лёгкий",
-        text: "",
-        answers: ["", "", "", ""],
+        text: "Эта песня группы «Дискотека Авария» стала новогодним гимном 90-х и 2000-х - она прозвучала в эфире более 585 тысяч раз. Как называется этот трек?",
+        answers: ["«Новогодняя»", "«Новый год»", "«С Новым годом»", "«Зимняя сказка»"],
         correct: 0,
       },
       {
         points: 300,
         difficulty: "Средний",
-        text: "",
-        answers: ["", "", "", ""],
+        text: "На картинке изображен припев популярной песни. Напишите название песни",
+        image: "image/свечи и хлопушки.jpg",
+        answer: "Новогодние игрушки, свечи и хлопушки",
         correct: 0,
       },
       {
         points: 400,
         difficulty: "Средний",
-        text: "",
-        answers: ["", "", "", ""],
+        text: "На картинке изображено название популярной песни. Напишите название песни ",
+        image: "image/вьюга.jpg",
+        answer: "Звенит январская вьюга",
         correct: 0,
       },
       {
@@ -319,7 +321,7 @@ const categories = [
     ],
   },
   {
-    name: "Категория 7",
+    name: "",
     questions: [
       {
         points: 100,
@@ -439,7 +441,11 @@ function openQuestion(categoryIndex, questionIndex) {
     .querySelectorAll(".team-button")
     .forEach((button) => button.classList.remove("active"));
 
-  if ((categoryIndex === 1 && questionIndex !== 4) || categoryIndex === 2) {
+  if (
+    (categoryIndex === 1 && questionIndex !== 4) ||
+    categoryIndex === 2 ||
+    (categoryIndex === 5 && (questionIndex === 2 || questionIndex === 3))
+  ) {
     const imageWrap = document.createElement("div");
     imageWrap.className = "question-image-wrap";
 
