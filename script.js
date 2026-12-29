@@ -485,8 +485,6 @@ function openQuestion(categoryIndex, questionIndex) {
           question.answer.trim().toLocaleLowerCase("ru");
       chooseTextAnswer(isCorrect, question, id, [input]);
     });
-} else if (categoryIndex === 5 && questionIndex >= 4) {
-    answersContainer.appendChild(imageWrap);
   } else if (categoryIndex === 5 && questionIndex >= 4) {
     const audioWrap = document.createElement("div");
     audioWrap.className = "music-answer-wrap";
