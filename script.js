@@ -370,7 +370,7 @@ const categories = [
     ],
   },
   {
-    name: "Новогодний шлакоблокунь",
+    name: "Шлакоблокунь",
     questions: [
       { points: 100, difficulty: "Лёгкий", text: "", image: "", answer: "" },
       { points: 200, difficulty: "Лёгкий", text: "", image: "", answer: "" },
