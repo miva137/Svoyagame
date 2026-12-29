@@ -342,7 +342,7 @@ const categories = [
       {
         points: 300,
         difficulty: "Средний",
-        text: "В Китае на Новый год дарят красные конверты с деньгами. Интересно, что китайцы, которые верят в магию чисел и созвучий, подбирают сумму так, чтобы в ней не было цифры 4, но часто включают цифру 8. Чем можно объяснить такой выбор?".,
+        text: "В Китае на Новый год дарят красные конверты с деньгами. Интересно, что китайцы, которые верят в магию чисел и созвучий, подбирают сумму так, чтобы в ней не было цифры 4, но часто включают цифру 8. Чем можно объяснить такой выбор?",
         answers: ["4 — чётное число, а 8 — нечётное", "4 созвучно слову «смерть», а 8 — слову «процветание»", "4 связано с четырьмя сторонами света, а 8 — с восемью направлениями", "4 — число месяцев зимы, а 8 — число месяцев лета"],
         correct: 1,
       },
@@ -604,7 +604,7 @@ function openQuestion(categoryIndex, questionIndex) {
     question.answers.forEach((answer, answerIndex) => {
       const button = document.createElement("button");
       button.className = "answer";
-      button.textContent = answer;
+      button.textContent = `${"АБВГДЕ"[answerIndex]}. ${answer}`;
       button.addEventListener("click", () =>
         chooseAnswer(answerIndex, question, id, button),
       );
