@@ -445,29 +445,48 @@ function openQue
     .forEach((button) => button.classList.remove("active"));
 
   if (categoryIndex === 7) {
-    const imageWrap = document.createElement("div");
-    imageWrap.className = "image-answer-wrap";
+  const form = document.createElement("form");
+  form.className = "text-answer-form";
 
+  const imageWrap = document.createElement("div");
+  imageWrap.className = "image-answer-wrap";
+
+  if (question.image) {
     const preview = document.createElement("img");
     preview.className = "question-image";
     preview.alt = "Изображение для вопроса";
+    preview.src = question.image;
+    imageWrap.appendChild(preview);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "image-placeholder";
+    placeholder.textContent = "Поле для изображения";
+    imageWrap.appendChild(placeholder);
+  }
 
-    if (question.image) {
-      preview.src = question.image;
-    } else {
-      preview.classList.add("image-preview-empty");
-    }
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "text-answer-input";
+  input.placeholder = "Введите ответ";
+  input.autocomplete = "off";
 
-    if (!question.image) {
-      preview.remove();
-      const placeholder = document.createElement("div");
-      placeholder.className = "image-placeholder";
-      placeholder.textContent = "Поле для изображения";
-      imageWrap.appendChild(placeholder);
-    } else {
-      imageWrap.appendChild(preview);
-    }
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "text-answer-submit";
+  submit.textContent = "Проверить ответ";
 
+  form.append(imageWrap, input, submit);
+  answersContainer.appendChild(form);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const isCorrect =
+      question.answer &&
+      input.value.trim().toLocaleLowerCase("ru") ===
+        question.answer.trim().toLocaleLowerCase("ru");
+    chooseTextAnswer(isCorrect, question, id, [input]);
+  });
+} else if (categoryIndex === 5 && questionIndex >= 4) {
     answersContainer.appendChild(imageWrap);
   } else if (categoryIndex === 5 && questionIndex >= 4) {
     const audioWrap = document.createElement("div");
