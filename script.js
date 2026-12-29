@@ -372,12 +372,12 @@ const categories = [
   {
     name: "Шлакоблокунь",
     questions: [
-      { points: 100, difficulty: "Лёгкий", text: "", image: "", answer: "" },
-      { points: 200, difficulty: "Лёгкий", text: "", image: "", answer: "" },
-      { points: 300, difficulty: "Средний", text: "", image: "", answer: "" },
-      { points: 400, difficulty: "Средний", text: "", image: "", answer: "" },
-      { points: 500, difficulty: "Сложный", text: "", image: "", answer: "" },
-      { points: 600, difficulty: "Сложный", text: "", image: "", answer: "" },
+      { points: 100, difficulty: "Лёгкий", text: "", image: "image/1.jpg", answer: "" },
+      { points: 200, difficulty: "Лёгкий", text: "", image: "image/2.jpg", answer: "" },
+      { points: 300, difficulty: "Средний", text: "", image: "image/3/jpg", answer: "" },
+      { points: 400, difficulty: "Средний", text: "", image: "image/4.jpg", answer: "" },
+      { points: 500, difficulty: "Сложный", text: "", image: "image/5.jpeg", answer: "" },
+      { points: 600, difficulty: "Сложный", text: "", image: "image/6.jpg", answer: "" },
     ],
   },
 ];
