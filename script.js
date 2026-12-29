@@ -372,12 +372,12 @@ const categories = [
   {
     name: "Шлакоблокунь",
     questions: [
-      { points: 100, difficulty: "Лёгкий", text: "", image: "image/1.jpg", answer: "Тампони", correct: 0},
-      { points: 200, difficulty: "Лёгкий", text: "", image: "image/2.jpg", answer: "Колбасуля", correct: 0},
-      { points: 300, difficulty: "Средний", text: "", image: "image/3.jpg", answer: "Новогодняя осёлка", correct: 0},
-      { points: 400, difficulty: "Средний", text: "", image: "image/4.jpg", answer: "Пингвинишко", correct: 0},
-      { points: 500, difficulty: "Сложный", text: "", image: "image/5.jpeg", answer: "Русская самогончая", correct: 0},
-      { points: 600, difficulty: "Сложный", text: "", image: "image/6.jpg", answer: "Конфискат", correct: 0},
+      { points: 100, difficulty: "Лёгкий", text: "Назовите животное или предмет на картинке", image: "image/1.jpg", answer: "Тампони", correct: 0},
+      { points: 200, difficulty: "Лёгкий", text: "Назовите животное или предмет на картинке", image: "image/2.jpg", answer: "Колбасуля", correct: 0},
+      { points: 300, difficulty: "Средний", text: "Назовите животное или предмет на картинке", image: "image/3.jpg", answer: "Новогодняя осёлка", correct: 0},
+      { points: 400, difficulty: "Средний", text: "Назовите животное или предмет на картинке", image: "image/4.jpg", answer: "Пингвинишко", correct: 0},
+      { points: 500, difficulty: "Сложный", text: "Назовите животное или предмет на картинке", image: "image/5.jpeg", answer: "Русская самогончая", correct: 0},
+      { points: 600, difficulty: "Сложный", text: "Назовите животное или предмет на картинке", image: "image/6.jpg", answer: "Конфискат", correct: 0},
     ],
   },
 ];
