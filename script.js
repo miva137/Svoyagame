@@ -398,6 +398,9 @@ const answersContainer = document.getElementById("answers");
 const feedback = document.getElementById("feedback");
 const closeButton = document.getElementById("closeQuestion");
 const skipButton = document.getElementById("skipQuestion");
+const winnerOverlay = document.getElementById("winnerOverlay");
+const winnerTitle = document.getElementById("winnerTitle");
+const winnerScore = document.getElementById("winnerScore");
 const boysScoreElement = document.getElementById("boysScore");
 const girlsScoreElement = document.getElementById("girlsScore");
 
@@ -631,6 +634,7 @@ function chooseAnswer(answerIndex, question, id, selectedButton) {
     if (currentTeam === "boys") boysScore += question.points;
     else girlsScore += question.points;
     feedback.textContent = `Верно! +${question.points} очков`;
+    launchConfetti();
   } else {
     selectedButton.classList.add("wrong");
     lastIncorrectTeam = currentTeam;
@@ -667,6 +671,7 @@ function chooseTextAnswer(isCorrect, question, id, inputs) {
     if (currentTeam === "boys") boysScore += question.points;
     else girlsScore += question.points;
     feedback.textContent = `Верно! +${question.points} очков`;
+    launchConfetti();
   } else {
     lastIncorrectTeam = currentTeam;
     if (currentTeam === "boys") boysScore -= question.points;
@@ -703,7 +708,78 @@ function closeQuestionModal() {
   window.setTimeout(() => {
     modal.classList.remove("closing");
     modal.hidden = true;
+    checkGameFinished();
   }, 280);
+}
+
+function teamDisplayName(team) {
+  return document.querySelector(`.${team}-name`).textContent;
+}
+
+function checkGameFinished() {
+  const total = categories.reduce((sum, c) => sum + c.questions.length, 0);
+  if (answered.size < total) return;
+
+  let text;
+  if (boysScore === girlsScore) text = "Ничья! Победила дружба";
+  else {
+    const winner = boysScore > girlsScore ? "boys" : "girls";
+    text = `Победила команда «${teamDisplayName(winner)}»!`;
+  }
+  winnerTitle.textContent = text;
+  winnerScore.textContent = `${teamDisplayName("boys")}: ${boysScore} — ${teamDisplayName("girls")}: ${girlsScore}`;
+  winnerOverlay.hidden = false;
+  launchConfetti(true);
+}
+
+function launchConfetti(big = false) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "confetti-canvas";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#c77dff", "#ffffff"];
+  const count = big ? 400 : 220;
+  const pieces = Array.from({ length: count }, () => {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = (Math.random() * 0.5 + 0.5) * (big ? 26 : 22);
+    return {
+      x: canvas.width / 2,
+      y: canvas.height / 2,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4,
+      w: Math.random() * 8 + 6,
+      h: Math.random() * 5 + 4,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+    };
+  });
+  const start = performance.now();
+  const duration = big ? 4500 : 3000;
+
+  function frame(now) {
+    const elapsed = now - start;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = Math.max(0, Math.min(1, (duration - elapsed) / 800));
+    pieces.forEach((p) => {
+      p.vx *= 0.985;
+      p.vy = p.vy * 0.985 + 0.45;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (elapsed < duration) requestAnimationFrame(frame);
+    else canvas.remove();
+  }
+  requestAnimationFrame(frame);
 }
 
 closeButton.addEventListener("click", closeQuestionModal);
@@ -795,7 +871,12 @@ document.getElementById("startButton").addEventListener("click", () => {
   document.getElementById("game").hidden = false;
 });
 
+document.getElementById("winnerClose").addEventListener("click", () => {
+  winnerOverlay.hidden = true;
+});
+
 document.getElementById("restartButton").addEventListener("click", () => {
+  winnerOverlay.hidden = true;
   boysScore = 0;
   girlsScore = 0;
   currentTeam = null;
