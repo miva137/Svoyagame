@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Своя игра: Новый год</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&family=Russo+One&display=swap&subset=cyrillic" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800;900&family=Russo+One&display=swap&subset=cyrillic"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="snowfall" aria-hidden="true"></div>
   <section id="startScreen" class="start-screen">
@@ -20,8 +24,10 @@
           <span>Команда мальчиков</span>
           <input id="boysName" type="text" maxlength="24" placeholder="Название команды" value="Мальчики">
           <div class="members boys-members">
-            <div class="member"><span class="member-photo" style="background-image:url('image/Тимофей.jpg')"></span><strong>Тимофей</strong></div>
-            <div class="member"><span class="member-photo" style="background-image:url('image/Егор.jpg')"></span><strong>Егор</strong></div>
+            <div class="member"><span class="member-photo"
+                style="background-image:url('image/Тимофей.jpg')"></span><strong>Тимофей</strong></div>
+            <div class="member"><span class="member-photo"
+                style="background-image:url('image/Егор.jpg')"></span><strong>Егор</strong></div>
           </div>
         </div>
         <div class="versus-mark">VS</div>
@@ -29,9 +35,12 @@
           <span>Команда девочек</span>
           <input id="girlsName" type="text" maxlength="24" placeholder="Название команды" value="Девочки">
           <div class="members girls-members">
-            <div class="member"><span class="member-photo" style="background-image:url('image/Ксюха.jpg')"></span><strong>Ксюша</strong></div>
-            <div class="member"><span class="member-photo" style="background-image:url('image/Лера.jpg')"></span><strong>Лера</strong></div>
-            <div class="member"><span class="member-photo" style="background-image:url('image/Настя.jpg')"></span><strong>Настя</strong></div>
+            <div class="member"><span class="member-photo"
+                style="background-image:url('image/Ксюха.jpg')"></span><strong>Ксюша</strong></div>
+            <div class="member"><span class="member-photo"
+                style="background-image:url('image/Лера.jpg')"></span><strong>Лера</strong></div>
+            <div class="member"><span class="member-photo"
+                style="background-image:url('image/Настя.jpg')"></span><strong>Настя</strong></div>
           </div>
         </div>
       </div>
@@ -49,7 +58,8 @@
         <div class="scoreboard boys">
           <span class="boys-name">Мальчики</span>
           <div class="score-members boys-score-members" aria-label="Состав команды мальчиков">
-            <span class="score-member" title="Тимофей"><img src="image/Тимофей.jpg" alt="Тимофей"><small>Тимофей</small></span>
+            <span class="score-member" title="Тимофей"><img src="image/Тимофей.jpg"
+                alt="Тимофей"><small>Тимофей</small></span>
             <span class="score-member" title="Егор"><img src="image/Егор.jpg" alt="Егор"><small>Егор</small></span>
           </div>
           <strong id="boysScore">0</strong>
@@ -115,4 +125,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
