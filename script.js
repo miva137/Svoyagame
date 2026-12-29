@@ -424,8 +424,7 @@ function renderBoard() {
   });
 }
 
-function openQue
-  stion(categoryIndex, questionIndex) {
+function openQuestion(categoryIndex, questionIndex) {
   const category = categories[categoryIndex];
   const question = category.questions[questionIndex];
   const id = `${categoryIndex}-${questionIndex}`;
